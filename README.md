@@ -36,7 +36,7 @@ Du kan søke på
 | HP / NP / III / IV / V | House, New, Third, Fourth og Fifth Postilla |
 
 ## Kilder og data (`data/`)
-- `peltomaa-predikotextregister.tsv`: Lauri Peltomaa, *Predikotextregister* (2003), side 8–45, lest maskinelt (OCR) fra skannede sider. Det kan finnes lesefeil.
+- `peltomaa-predikotextregister.tsv`: Lauri Peltomaa, *Predikotextregister* (2003), side 8–45, hentet fra teksten i den digitale utgaven (PDF).
 - `postille1-kryssreferanse.txt`: «Kryssreferanser til andre postiller», Postille I s. 796 (PI | Saa | SW | RRS | Eng).
 - `postilla1-svensk.tsv`: «Innehållsförteckning» i den svenske Postilla I (nr. | søndag | innledningstekst | evangelietekst | side), skrevet av slik den er trykt. De 141 prekenene har samme nummer som i den norske Postille I.
 - `brune-kirkepostille-1-32.txt`: søndag, år og tekst for Brunes *Kirkepostille* nr. 1–32 (fra OCR).

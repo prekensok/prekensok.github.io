@@ -102,7 +102,7 @@ a:hover{text-decoration:underline}
   <p class="foot" id="foot"></p>
 </div>
 
-<script src="data/prekener.js?v=4"></script>
+<script src="data/prekener.js?v=5"></script>
 <script>
 const DATA = window.PREKENER;
 
@@ -123,7 +123,7 @@ const T = {
     vol:"Bind", sp:"Samme nummer som Saarnat, ifølge Postille I",
     ak:p => `s. ${p} i utgaven fra 1993 (Peltomaa bruker en annen sidenummerering)`,
     nr:"nr.", page:"s.",
-    sources:`Kilder: ${SRC} Peltomaa-registeret er lest maskinelt fra skannede sider og kan inneholde lesefeil. Der Postille I-tabellen og Peltomaa er uenige om Saarnat-nummeret, brukes Postille I-tabellen. Et «–» etter et nummer betyr at prekenen er forkortet i den samlingen. Søndagsnavn vises på norsk (på svensk for den svenske Postilla I) og stikkord på svensk, slik de står i kildene.`,
+    sources:`Kilder: ${SRC} Der Postille I-tabellen og Peltomaa er uenige om Saarnat-nummeret, brukes Postille I-tabellen. Et «–» etter et nummer betyr at prekenen er forkortet i den samlingen. Søndagsnavn vises på norsk (på svensk for den svenske Postilla I) og stikkord på svensk, slik de står i kildene.`,
     lang:{no:"norsk",sv:"svensk",fi:"finsk",se:"nordsamisk",smj:"lulesamisk",de:"tysk",en:"engelsk"}
   },
   sv: {
@@ -139,7 +139,7 @@ const T = {
     vol:"Band", sp:"Samma nummer som Saarnat, enligt Postille I",
     ak:p => `s. ${p} i utgåvan från 1993 (Peltomaa använder en annan sidnumrering)`,
     nr:"nr", page:"s.",
-    sources:`Källor: ${SRC} Peltomaas register är maskinellt inläst från skannade sidor och kan innehålla läsfel. Där tabellen i Postille I och Peltomaa anger olika Saarnat-nummer används tabellen i Postille I. Ett «–» efter ett nummer betyder att predikan är förkortad i den samlingen. Söndagarnas namn visas på norska (på svenska för den svenska Postilla I) och sökorden på svenska, så som de står i källorna.`,
+    sources:`Källor: ${SRC} Där tabellen i Postille I och Peltomaa anger olika Saarnat-nummer används tabellen i Postille I. Ett «–» efter ett nummer betyder att predikan är förkortad i den samlingen. Söndagarnas namn visas på norska (på svenska för den svenska Postilla I) och sökorden på svenska, så som de står i källorna.`,
     lang:{no:"norska",sv:"svenska",fi:"finska",se:"nordsamiska",smj:"lulesamiska",de:"tyska",en:"engelska"}
   },
   fi: {
@@ -155,7 +155,7 @@ const T = {
     vol:"Osa", sp:"Sama numero kuin Saarnat-kokoelmassa, Postille I:n mukaan",
     ak:p => `s. ${p} vuoden 1993 painoksessa (Peltomaa käyttää eri sivunumerointia)`,
     nr:"nro", page:"s.",
-    sources:`Lähteet: ${SRC} Peltomaan rekisteri on luettu koneellisesti skannatuilta sivuilta, ja siinä voi olla lukuvirheitä. Jos Postille I:n taulukko ja Peltomaa ilmoittavat eri Saarnat-numeron, käytetään Postille I:n taulukkoa. Numeron jälkeinen «–» tarkoittaa, että saarna on kyseisessä kokoelmassa lyhennetty. Pyhäpäivien nimet näytetään norjaksi (ruotsinkielisen Postilla I:n osalta ruotsiksi) ja hakusanat ruotsiksi, kuten lähteissä.`,
+    sources:`Lähteet: ${SRC} Jos Postille I:n taulukko ja Peltomaa ilmoittavat eri Saarnat-numeron, käytetään Postille I:n taulukkoa. Numeron jälkeinen «–» tarkoittaa, että saarna on kyseisessä kokoelmassa lyhennetty. Pyhäpäivien nimet näytetään norjaksi (ruotsinkielisen Postilla I:n osalta ruotsiksi) ja hakusanat ruotsiksi, kuten lähteissä.`,
     lang:{no:"norja",sv:"ruotsi",fi:"suomi",se:"pohjoissaame",smj:"luulajansaame",de:"saksa",en:"englanti"}
   },
   en: {
@@ -171,7 +171,7 @@ const T = {
     vol:"Vol.", sp:"Same number as Saarnat, according to Postille I",
     ak:p => `p. ${p} in the 1993 edition (Peltomaa uses different page numbering)`,
     nr:"no.", page:"p.",
-    sources:`Sources: ${SRC} Peltomaa’s register has been read by machine from scanned pages and may contain reading errors. Where the Postille I table and Peltomaa give different Saarnat numbers, the Postille I table is used. A “–” after a number means the sermon is abridged in that collection. Sunday names are shown in Norwegian (in Swedish for the Swedish Postilla I) and keywords in Swedish, as they appear in the sources.`,
+    sources:`Sources: ${SRC} Where the Postille I table and Peltomaa give different Saarnat numbers, the Postille I table is used. A “–” after a number means the sermon is abridged in that collection. Sunday names are shown in Norwegian (in Swedish for the Swedish Postilla I) and keywords in Swedish, as they appear in the sources.`,
     lang:{no:"Norwegian",sv:"Swedish",fi:"Finnish",se:"Northern Sami",smj:"Lule Sami",de:"German",en:"English"}
   }
 };
@@ -335,7 +335,7 @@ const INDEX = DATA.e.map((e, i) => {
     days: [...new Set(x.days.filter(Boolean))],
     bible: allTexts.map(bibleKey).filter(Boolean),
     words: fold([...e.k, ...x.days, ...x.svDays, ...allTexts].join(" ")),
-    ids: Object.entries(e.r).flatMap(([c, v]) => v.map(n => [c, idnorm(n)]))
+    ids: Object.entries(e.r).flatMap(([c, v]) => v.flatMap(n => n.split("/").map(x => [c, idnorm(x)])))
   };
 });
 const shownTexts = it => [...new Set((it.e.t.length ? it.e.t : it.x.texts).map(showRef))];
