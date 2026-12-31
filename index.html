@@ -202,10 +202,10 @@ const SYN = [
   ["michaelmas","mikael"],["mikaelsdag","mikael"],["mikkeli","mikael"]
 ];
 
-// [nøkkel, forkortelse, navn, språk, enhet, ev. kortere navn i nedtrekksmenyen]
+// [nøkkel, forkortelse, navn, språk, enhet]
 const COLS = [
   ["P1","PI no","Postille I","no","nr"],
-  ["P1S","PI sv","Postilla I","sv","nr","Postille I"],
+  ["P1S","PI sv","Postilla I","sv","nr"],
   ["RRS","RRS","Prekensamling I–III","no","nr"],
   ["BR","Br","Kirkepostille, A. Brune","no","nr"],
   ["AB","Bø","Tredje Postille, A. Børresen","no","nr"],
@@ -459,7 +459,7 @@ function applyLang(){
   $q.placeholder = t.ph;
   $f.setAttribute("aria-label", t.inCol);
   const sel = $f.value;
-  $f.innerHTML = `<option value="">${esc(t.all)}</option>` + COLS.filter(c => c[0] !== "PAN").map(c => `<option value="${c[0]}">${esc(c[1])} – ${esc(c[5] || c[2])}</option>`).join("");
+  $f.innerHTML = `<option value="">${esc(t.all)}</option>` + COLS.filter(c => c[0] !== "PAN").map(c => `<option value="${c[0]}">${esc(c[1])} – ${esc(c[2])}</option>`).join("");
   $f.value = sel;
   document.getElementById("examples").innerHTML = esc(t.ex) + " " + t.examples.map(exBtn).join(" · ");
   document.getElementById("tip").innerHTML = esc(t.tip("§")).replace("§", exBtn("83"));
