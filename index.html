@@ -102,13 +102,13 @@ a:hover{text-decoration:underline}
   <p class="foot" id="foot"></p>
 </div>
 
-<script src="data/prekener.js"></script>
+<script src="data/prekener.js?v=2"></script>
 <script>
 const DATA = window.PREKENER;
 
 // ---------- Språk ----------
 const LANGS = [["no","Norsk"],["sv","Svenska"],["fi","Suomi"],["en","English"]];
-const SRC = `Lauri Peltomaa, <em>Predikotextregister</em> (Alingsås 2003); «Kryssreferanser til andre postiller», Postille I s. 796; Postille I; RRS 1–3; Anders Kintel, <em>Sárne</em> (1993); A. Brune, <em>Kirkepostille</em> (1933), nr. 1–32; <a href="https://no.wikipedia.org/wiki/L%C3%A6stadianske_prekensamlinger" target="_blank" rel="noopener">Wikipedia</a>.`;
+const SRC = `Lauri Peltomaa, <em>Predikotextregister</em> (Alingsås 2003); «Kryssreferanser til andre postiller», Postille I s. 796; Postille I; Postilla I, «Innehållsförteckning» (svensk utgave 2026); RRS 1–3; Anders Kintel, <em>Sárne</em> (1993); A. Brune, <em>Kirkepostille</em> (1933), nr. 1–32; <a href="https://no.wikipedia.org/wiki/L%C3%A6stadianske_prekensamlinger" target="_blank" rel="noopener">Wikipedia</a>.`;
 const T = {
   no: {
     title:"Læstadiansk prekensøk", h1:"Finn en preken",
@@ -123,14 +123,14 @@ const T = {
     vol:"Bind", sp:"Samme nummer som Saarnat, ifølge Postille I",
     ak:p => `s. ${p} i utgaven fra 1993 (Peltomaa bruker en annen sidenummerering)`,
     nr:"nr.", page:"s.",
-    sources:`Kilder: ${SRC} Peltomaa-registeret er lest maskinelt fra skannede sider og kan inneholde lesefeil. Der Postille I-tabellen og Peltomaa er uenige om Saarnat-nummeret, brukes Postille I-tabellen. Et «–» etter et nummer betyr at prekenen er forkortet i den samlingen. Søndagsnavn vises på norsk og stikkord på svensk, slik de står i kildene.`,
+    sources:`Kilder: ${SRC} Peltomaa-registeret er lest maskinelt fra skannede sider og kan inneholde lesefeil. Der Postille I-tabellen og Peltomaa er uenige om Saarnat-nummeret, brukes Postille I-tabellen. Et «–» etter et nummer betyr at prekenen er forkortet i den samlingen. Søndagsnavn vises på norsk (på svensk for den svenske Postilla I) og stikkord på svensk, slik de står i kildene.`,
     lang:{no:"norsk",sv:"svensk",fi:"finsk",se:"nordsamisk",smj:"lulesamisk",de:"tysk",en:"engelsk"}
   },
   sv: {
     title:"Laestadiansk predikosök", h1:"Hitta en predikan",
     sub:"Hitta en predikan av prosten Lars Levi Laestadius och se var den finns i de olika predikosamlingarna: norska, svenska, finska, samiska, tyska och amerikanska.",
     ph:"Sök: bibeltext, söndag, sökord, nummer, «RRS 83» …", all:"Sök i alla", inCol:"Sök i samling",
-    ex:"Exempel:", examples:["Matt 11:2","påsk","Absalom","SW 17B","FR 84:2","RRS 83","Saarnat 14"],
+    ex:"Exempel:", examples:["Matt 11:2","påsk","Absalom","PI sv 12","SW 17B","FR 84:2","RRS 83","Saarnat 14"],
     tip:n => `Du kan också skriva bara ett nummer, t.ex. ${n}, för att hitta det numret i alla samlingar. Välj en samling i listan för att bara söka i den.`,
     count:n => `${n} ${n === 1 ? "träff" : "träffar"}`, more:n => `Visa fler (${n})`,
     none:q => `Inga träffar för «${q}». Prova en bibeltext (t.ex. «Luk 15»), en söndag («advent»), ett sökord, samling + nummer («SW 17B», «RRS 83») eller bara ett nummer («83»).`,
@@ -139,7 +139,7 @@ const T = {
     vol:"Band", sp:"Samma nummer som Saarnat, enligt Postille I",
     ak:p => `s. ${p} i utgåvan från 1993 (Peltomaa använder en annan sidnumrering)`,
     nr:"nr", page:"s.",
-    sources:`Källor: ${SRC} Peltomaas register är maskinellt inläst från skannade sidor och kan innehålla läsfel. Där tabellen i Postille I och Peltomaa anger olika Saarnat-nummer används tabellen i Postille I. Ett «–» efter ett nummer betyder att predikan är förkortad i den samlingen. Söndagarnas namn visas på norska och sökorden på svenska, så som de står i källorna.`,
+    sources:`Källor: ${SRC} Peltomaas register är maskinellt inläst från skannade sidor och kan innehålla läsfel. Där tabellen i Postille I och Peltomaa anger olika Saarnat-nummer används tabellen i Postille I. Ett «–» efter ett nummer betyder att predikan är förkortad i den samlingen. Söndagarnas namn visas på norska (på svenska för den svenska Postilla I) och sökorden på svenska, så som de står i källorna.`,
     lang:{no:"norska",sv:"svenska",fi:"finska",se:"nordsamiska",smj:"lulesamiska",de:"tyska",en:"engelska"}
   },
   fi: {
@@ -155,7 +155,7 @@ const T = {
     vol:"Osa", sp:"Sama numero kuin Saarnat-kokoelmassa, Postille I:n mukaan",
     ak:p => `s. ${p} vuoden 1993 painoksessa (Peltomaa käyttää eri sivunumerointia)`,
     nr:"nro", page:"s.",
-    sources:`Lähteet: ${SRC} Peltomaan rekisteri on luettu koneellisesti skannatuilta sivuilta, ja siinä voi olla lukuvirheitä. Jos Postille I:n taulukko ja Peltomaa ilmoittavat eri Saarnat-numeron, käytetään Postille I:n taulukkoa. Numeron jälkeinen «–» tarkoittaa, että saarna on kyseisessä kokoelmassa lyhennetty. Pyhäpäivien nimet näytetään norjaksi ja hakusanat ruotsiksi, kuten lähteissä.`,
+    sources:`Lähteet: ${SRC} Peltomaan rekisteri on luettu koneellisesti skannatuilta sivuilta, ja siinä voi olla lukuvirheitä. Jos Postille I:n taulukko ja Peltomaa ilmoittavat eri Saarnat-numeron, käytetään Postille I:n taulukkoa. Numeron jälkeinen «–» tarkoittaa, että saarna on kyseisessä kokoelmassa lyhennetty. Pyhäpäivien nimet näytetään norjaksi (ruotsinkielisen Postilla I:n osalta ruotsiksi) ja hakusanat ruotsiksi, kuten lähteissä.`,
     lang:{no:"norja",sv:"ruotsi",fi:"suomi",se:"pohjoissaame",smj:"luulajansaame",de:"saksa",en:"englanti"}
   },
   en: {
@@ -171,7 +171,7 @@ const T = {
     vol:"Vol.", sp:"Same number as Saarnat, according to Postille I",
     ak:p => `p. ${p} in the 1993 edition (Peltomaa uses different page numbering)`,
     nr:"no.", page:"p.",
-    sources:`Sources: ${SRC} Peltomaa’s register has been read by machine from scanned pages and may contain reading errors. Where the Postille I table and Peltomaa give different Saarnat numbers, the Postille I table is used. A “–” after a number means the sermon is abridged in that collection. Sunday names are shown in Norwegian and keywords in Swedish, as they appear in the sources.`,
+    sources:`Sources: ${SRC} Peltomaa’s register has been read by machine from scanned pages and may contain reading errors. Where the Postille I table and Peltomaa give different Saarnat numbers, the Postille I table is used. A “–” after a number means the sermon is abridged in that collection. Sunday names are shown in Norwegian (in Swedish for the Swedish Postilla I) and keywords in Swedish, as they appear in the sources.`,
     lang:{no:"Norwegian",sv:"Swedish",fi:"Finnish",se:"Northern Sami",smj:"Lule Sami",de:"German",en:"English"}
   }
 };
@@ -190,7 +190,7 @@ const SYN = [
   ["adventti","advent"],
   ["pentecost","pinse"],["whitsun","pinse"],["pingst","pinse"],["helluntai","pinse"],
   ["trinity","trefold"],["trefaldighet","trefold"],["kolminaisuu","trefold"],
-  ["epiphany","åpenb"],["trettondedag","åpenb"],["loppiai","åpenb"],
+  ["epiphany","åpenb"],["trettondedag","åpenb"],["trettondag","åpenb"],["loppiai","åpenb"],
   ["good friday","langfredag"],["långfredag","langfredag"],["pitkäperjantai","langfredag"],
   ["palm sunday","palmesøndag"],["palmsöndag","palmesøndag"],["palmusunnuntai","palmesøndag"],
   ["ascension","himmelfart"],["himmelsfärd","himmelfart"],["helatorstai","himmelfart"],
@@ -205,6 +205,7 @@ const SYN = [
 // [nøkkel, forkortelse, navn, språk, enhet]
 const COLS = [
   ["P1","PI","Postille I (Biblioteca Laestadiana 2026)","no","nr"],
+  ["P1S","PI sv","Postilla I (Biblioteca Laestadiana 2026)","sv","nr"],
   ["RRS","RRS","Prekensamling I–III, R. Rustholkarhu-Sund","no","nr"],
   ["BR","Br","Kirkepostille, A. Brune","no","nr"],
   ["AB","Bø","Tredje Postille, A. Børresen","no","nr"],
@@ -231,7 +232,7 @@ const COLS = [
 const COL = Object.fromEntries(COLS.map(c => [c[0], c]));
 const ALIAS = {};
 COLS.forEach(c => { ALIAS[c[1].toLowerCase()] = c[0]; ALIAS[c[0].toLowerCase()] = c[0]; });
-Object.assign(ALIAS, {"p1":"P1","postille":"P1","brune":"BR","børresen":"AB","borresen":"AB","bo":"AB","saarnat":"SI","saa":"SI","si":"SI","samlade":"SP","sp":"SP","panula":"PI","häkli":"EH","hakli":"EH","eh":"EH","wigelius":"PW","heinonen":"D","hellman":"JH","boreman":"PB","pietiläinen":"JP","fadersrösten":"FR","sárne":"AK","sarne":"AK","kintel":"AK","pi":"P1"});
+Object.assign(ALIAS, {"p1":"P1","postille":"P1","brune":"BR","børresen":"AB","borresen":"AB","bo":"AB","saarnat":"SI","saa":"SI","si":"SI","samlade":"SP","sp":"SP","panula":"PI","häkli":"EH","hakli":"EH","eh":"EH","wigelius":"PW","heinonen":"D","hellman":"JH","boreman":"PB","pietiläinen":"JP","fadersrösten":"FR","sárne":"AK","sarne":"AK","kintel":"AK","pi":"P1","postille i":"P1","postilla i":"P1S"});
 
 // ---------- Bibelbøker ----------
 // Norske, svenske, finske og engelske forkortelser til én felles nøkkel
@@ -321,17 +322,19 @@ function extras(e){
   (e.r.RRS||[]).forEach(n => { const r = DATA.rrs[n]; if (r){ days.push(r[1]); if (r[2]) texts.push(r[2]); if (r[3]) texts.push(r[3]); } });
   (e.r.AK||[]).forEach(n => { const a = DATA.ak[n]; if (a){ days.push(a[0]); texts.push(a[1]); } });
   (e.r.BR||[]).forEach(n => { const b = DATA.br[n]; if (b){ days.push(b[0] + (b[1] ? " (" + b[1] + ")" : "")); if (b[2]) texts.push(b[2]); } });
-  return {days, texts};
+  // Svensk Postilla I: søkbar, men vises på sin egen rad
+  const sv = (e.r.P1S||[]).map(n => DATA.p1s[n]).filter(Boolean);
+  return {days, texts, svDays: sv.map(p => p[0].replace("trettondag jul", "trettondag")), svTexts: sv.flatMap(p => p[2])};
 }
 
 const INDEX = DATA.e.map((e, i) => {
   const x = extras(e);
-  const allTexts = [...e.t, ...x.texts];
+  const allTexts = [...e.t, ...x.texts, ...x.svTexts];
   return {
     i, e, x,
     days: [...new Set(x.days.filter(Boolean))],
     bible: allTexts.map(bibleKey).filter(Boolean),
-    words: fold([...e.k, ...x.days, ...allTexts].join(" ")),
+    words: fold([...e.k, ...x.days, ...x.svDays, ...allTexts].join(" ")),
     ids: Object.entries(e.r).flatMap(([c, v]) => v.map(n => [c, idnorm(n)]))
   };
 });
@@ -343,7 +346,7 @@ const $q = document.getElementById("q"), $f = document.getElementById("f"),
 function parseQuery(q, f){
   q = q.trim();
   let col = f || null, rest = q;
-  const m = q.match(/^(\p{L}+(?: nr)?)\.?\s+(\S.*)$/u);
+  const m = q.match(/^(\p{L}+(?: nr| sv| i)?)\.?\s+(\S.*)$/u);
   if (m && ALIAS[m[1].toLowerCase()] && /\d/.test(m[2]) && !bibleKey(q)) { col = ALIAS[m[1].toLowerCase()]; rest = m[2]; }
   return {col, rest};
 }
@@ -351,14 +354,14 @@ function parseQuery(q, f){
 function search(q, f){
   const {col, rest} = parseQuery(q, f);
   const id = idnorm(rest), isId = /^(s)?\d+[a-c]?$/i.test(id) || /^\d+:\d+$/.test(rest.trim());
-  const bk = bibleKey(rest), words = fold(rest), bq = bk ? keyParts(bk) : null;
+  const bk = bibleKey(rest), words = fold(rest).replace("trettondag jul", "trettondag"), bq = bk ? keyParts(bk) : null;
   const needles = [words, ...SYN.filter(([k]) => words.includes(k)).map(([, v]) => v)];
   const res = [], nearby = [];
   for (const it of INDEX){
     let score = 0, vm = 0; const hit = new Set();
     if (isId){
       for (const [c, n] of it.ids){
-        if ((!col || c === col || (col === "PI" && c === "PAN")) && (n === id || n === "s" + id)) { score = 100; hit.add(c); }
+        if ((!col || c === col || (col === "PI" && c === "PAN") || (col === "P1" && c === "P1S")) && (n === id || n === "s" + id)) { score = 100; hit.add(c); }
       }
     }
     if (!col || !isId){
@@ -386,6 +389,7 @@ function hl(text, q){
 function refDetail(c, n){
   const t = T[L];
   if (c === "RRS"){ const r = DATA.rrs[n]; if (r) return `${t.vol} ${r[0]} · ${r[1]}` + [r[2], r[3]].filter(Boolean).map(x => " · " + showRef(x)).join(""); }
+  if (c === "P1S"){ const p = DATA.p1s[n]; if (p) return [p[0], ...p[2].map(showRef), t.page + " " + p[1]].join(" · "); }
   if (c === "BR"){ const b = DATA.br[n]; if (b) return b[0] + (b[1] ? ` (${b[1]})` : "") + (b[2] ? " · " + showRef(b[2]) : ""); }
   if (c === "AK"){ const a = DATA.ak[n]; if (a) return `${a[0]} · ${showRef(a[1])} · ${t.ak(a[2])}`; }
   if (c === "SP") return t.sp;

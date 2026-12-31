@@ -12,13 +12,14 @@ Du kan søke på
 - bibeltekst: `Matt 11,2`, `Sal 42,8` (svenske og norske bokforkortelser virker begge)
 - søndag eller anledning: `påskedag`, `advent`
 - stikkord fra Peltomaas register (svensk): `Absalom`
-- samling og nummer: `RRS 83`, `Br 26B`, `Bø 22`, `PI 12`, `SW 17B`, `NP 3`, `Saarnat 14`, `AK 19`
+- samling og nummer: `RRS 83`, `Br 26B`, `Bø 22`, `PI 12`, `PI sv 12`, `SW 17B`, `NP 3`, `Saarnat 14`, `AK 19`
 - bare et nummer: `83` (finner nummeret i alle samlingene)
 
 ## Samlinger
 | Forkortelse | Samling |
 |---|---|
-| PI | Postille I (Biblioteca Laestadiana 2026) |
+| PI | Postille I (Biblioteca Laestadiana 2026), norsk |
+| PI sv | Postilla I (Biblioteca Laestadiana 2026), svensk |
 | RRS | Prekensamling I–III, R. Rustholkarhu-Sund |
 | Br | Kirkepostille, A. Brune |
 | Bø | Tredje Postille, A. Børresen |
@@ -37,6 +38,7 @@ Du kan søke på
 ## Kilder og data (`data/`)
 - `peltomaa-predikotextregister.tsv`: Lauri Peltomaa, *Predikotextregister* (2003), side 8–45, lest maskinelt (OCR) fra skannede sider. Det kan finnes lesefeil.
 - `postille1-kryssreferanse.txt`: «Kryssreferanser til andre postiller», Postille I s. 796 (PI | Saa | SW | RRS | Eng).
+- `postilla1-svensk.tsv`: «Innehållsförteckning» i den svenske Postilla I (nr. | søndag | innledningstekst | evangelietekst | side), skrevet av slik den er trykt. De 141 prekenene har samme nummer som i den norske Postille I.
 - `brune-kirkepostille-1-32.txt`: søndag, år og tekst for Brunes *Kirkepostille* nr. 1–32 (fra OCR).
 - `prekener.js`: den samlede databasen som appen bruker, generert fra kildene over. Søndager og tekster for RRS og Postille I kommer fra registrene deres.
 
