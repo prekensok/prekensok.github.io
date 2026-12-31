@@ -102,7 +102,7 @@ a:hover{text-decoration:underline}
   <p class="foot" id="foot"></p>
 </div>
 
-<script src="data/prekener.js?v=2"></script>
+<script src="data/prekener.js?v=3"></script>
 <script>
 const DATA = window.PREKENER;
 
@@ -114,7 +114,7 @@ const T = {
     title:"Læstadiansk prekensøk", h1:"Finn en preken",
     sub:"Finn en preken av Prosten Lars Levi Læstadius og se hvor den står i de ulike prekensamlingene: norske, svenske, finske, samiske, tyske og amerikanske.",
     ph:"Søk: bibeltekst, søndag, stikkord, nummer, «RRS 83» …", all:"Søk i alle", inCol:"Søk i samling",
-    ex:"Eksempler:", examples:["Matt 11,2","påskedag","Absalom","RRS 83","Br 26B","Bø 22","PI 12","AK 19"],
+    ex:"Eksempler:", examples:["Matt 11,2","påskedag","Absalom","RRS 83","Br 26B","Bø 22","PI no 12","AK 19"],
     tip:n => `Du kan også skrive bare et nummer, f.eks. ${n}, for å finne det nummeret i alle samlingene. Velg en samling i listen for å søke bare i den.`,
     count:n => `${n} treff`, more:n => `Vis flere (${n})`,
     none:q => `Ingen treff for «${q}». Prøv en bibeltekst (f.eks. «Luk 15»), en søndag («advent»), et stikkord, samling + nummer («RRS 83», «Br 3A») eller bare et nummer («83»).`,
@@ -204,7 +204,7 @@ const SYN = [
 
 // [nøkkel, forkortelse, navn, språk, enhet]
 const COLS = [
-  ["P1","PI","Postille I (Biblioteca Laestadiana 2026)","no","nr"],
+  ["P1","PI no","Postille I (Biblioteca Laestadiana 2026)","no","nr"],
   ["P1S","PI sv","Postilla I (Biblioteca Laestadiana 2026)","sv","nr"],
   ["RRS","RRS","Prekensamling I–III, R. Rustholkarhu-Sund","no","nr"],
   ["BR","Br","Kirkepostille, A. Brune","no","nr"],
@@ -346,7 +346,7 @@ const $q = document.getElementById("q"), $f = document.getElementById("f"),
 function parseQuery(q, f){
   q = q.trim();
   let col = f || null, rest = q;
-  const m = q.match(/^(\p{L}+(?: nr| sv| i)?)\.?\s+(\S.*)$/u);
+  const m = q.match(/^(\p{L}+(?: nr| no| sv| i)?)\.?\s+(\S.*)$/iu);
   if (m && ALIAS[m[1].toLowerCase()] && /\d/.test(m[2]) && !bibleKey(q)) { col = ALIAS[m[1].toLowerCase()]; rest = m[2]; }
   return {col, rest};
 }

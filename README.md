@@ -12,13 +12,13 @@ Du kan søke på
 - bibeltekst: `Matt 11,2`, `Sal 42,8` (svenske og norske bokforkortelser virker begge)
 - søndag eller anledning: `påskedag`, `advent`
 - stikkord fra Peltomaas register (svensk): `Absalom`
-- samling og nummer: `RRS 83`, `Br 26B`, `Bø 22`, `PI 12`, `PI sv 12`, `SW 17B`, `NP 3`, `Saarnat 14`, `AK 19`
+- samling og nummer: `RRS 83`, `Br 26B`, `Bø 22`, `PI no 12`, `PI sv 12`, `SW 17B`, `NP 3`, `Saarnat 14`, `AK 19`
 - bare et nummer: `83` (finner nummeret i alle samlingene)
 
 ## Samlinger
 | Forkortelse | Samling |
 |---|---|
-| PI | Postille I (Biblioteca Laestadiana 2026), norsk |
+| PI no | Postille I (Biblioteca Laestadiana 2026), norsk |
 | PI sv | Postilla I (Biblioteca Laestadiana 2026), svensk |
 | RRS | Prekensamling I–III, R. Rustholkarhu-Sund |
 | Br | Kirkepostille, A. Brune |
